@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <title>ხათუნა ხუჯაძე ლუდი</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #fffacd; /* ღია ყვითელი ფონზე */
+      overflow-x: hidden;
+    }
+    img {
+      max-width: 300px;
+      margin-top: 50px;
+      border-radius: 10px;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: 28px;
+      color: #333;
+    }
+    button {
+      padding: 15px 30px;
+      margin: 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #f7c948;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #e6b837;
+    }
+    .emoji {
+      position: absolute;
+      font-size: 30px;
+      pointer-events: none;
+      animation: float 3s linear forwards;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-600px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ფოტო -->
+  <img src=".jpg" alt="ხათუნა ხუჯაძე">
+
+  <!-- ტექსტი -->
+  <h1>ხათუნა ხუჯაძე დავლიოთ ლუდი?</h1>
+
+  <!-- ღილაკები -->
+  <button onclick="yesClicked()">კი</button>
+  <button onclick="noClicked()">არა</button>
+
+  <!-- სიმღერა ონლაინ -->
+  <audio id="beerSong" src="Владимирский централ (Версия).mp3"></audio>
+
+  <script>
+    function yesClicked() {
+      const song = document.getElementById('beerSong');
+      song.play();
+
+      for (let i = 0; i < 30; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'emoji';
+        emoji.textContent = '🍺';
+        emoji.style.left = Math.random() * window.innerWidth + 'px';
+        emoji.style.top = window.innerHeight + 'px';
+        document.body.appendChild(emoji);
+
+        setTimeout(() => emoji.remove(), 3000);
+      }
+    }
+
+    function noClicked() {
+      alert("სხვა დროს ლუდი! 🍺");
+    }
+  </script>
+</body>
+</html>
